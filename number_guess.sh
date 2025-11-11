@@ -1,6 +1,8 @@
 #!/bin/bash
 
 PSQL="psql --username=freecodecamp --dbname=number_guess -t --no-align -c"
+SECRET_NUMBER=$(( $RANDOM % 1000 + 1))
+
 echo "Enter your username:"
 read USERNAME
 
@@ -18,5 +20,21 @@ else
 
 fi
 
+echo "Guess the secret number between 1 and 1000:"
+read GUESS
 
-echo $(( $RANDOM % 1000 + 1 ))
+if [[ !$GUESS =~ ^[0-9]+$ ]]
+then
+
+else
+  if [[ $GUESS -gt SECRET_NUMBER]]
+  then
+
+  elif [[ $GUESS -lt $SECRET_NUMBER ]]
+  then
+
+  else
+
+  fi
+
+fi
